@@ -176,8 +176,8 @@ const ProfitROICalculator: React.FC = () => {
   };
 
   const updateProjectData = (projectNumber: 1 | 2, field: keyof CalculatorData, value: string) => {
-    setIsLoading(true);
-    setTimeout(() => {
+    // Validate input value (allow only numbers and decimal points)
+    if (value === '' || /^\d*\.?\d*$/.test(value)) {
       if (projectNumber === 1) {
         const newData = { ...project1.data, [field]: value };
         const newResults = calculateResults(newData);
@@ -187,8 +187,7 @@ const ProfitROICalculator: React.FC = () => {
         const newResults = calculateResults(newData);
         setProject2({ ...project2, data: newData, results: newResults });
       }
-      setIsLoading(false);
-    }, 300);
+    }
   };
 
   const ShimmerLoader = () => (
