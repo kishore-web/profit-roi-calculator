@@ -1,24 +1,30 @@
 import React from 'react';
-import logo from './logo.svg';
+import Navbar from './components/Navbar';
+import ProfitROICalculator from './components/ProfitROICalculator';
+import Footer from './components/Footer';
 import './App.css';
 
 function App() {
+  React.useEffect(() => {
+    document.title = 'Profit & ROI Calculator - Calculate Business Returns in Seconds | ROI Calculator Pro';
+    
+    // Update meta description
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.setAttribute('content', 'Free online profit and ROI calculator. Calculate your business return on investment, profit margins, and financial metrics in seconds. No signup required.');
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+      <Navbar />
+      <main className="flex-grow">
+        <ProfitROICalculator />
+      </main>
+      <Footer />
     </div>
   );
 }
