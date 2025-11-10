@@ -55,8 +55,7 @@ const ProfitROICalculator: React.FC = () => {
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>('₹');
   const [chartView, setChartView] = useState<'bar' | 'pie'>('bar');
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>('single');
+    const [viewMode, setViewMode] = useState<ViewMode>('single');
   
   // Compare projects state
   const [project1, setProject1] = useState<ProjectData>({
@@ -190,14 +189,7 @@ const ProfitROICalculator: React.FC = () => {
     }
   };
 
-  const ShimmerLoader = () => (
-    <div className="animate-pulse">
-      <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-3/4 mb-2"></div>
-      <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-1/2 mb-2"></div>
-      <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-2/3"></div>
-    </div>
-  );
-
+  
   const downloadPDF = async () => {
     if (resultsRef.current) {
       // First, capture the chart if it exists
@@ -510,13 +502,7 @@ const ProfitROICalculator: React.FC = () => {
         </motion.button>
       </div>
 
-      {/* Loading State */}
-      {isLoading && (
-        <div className="flex justify-center mb-6">
-          <ShimmerLoader />
-        </div>
-      )}
-
+      
       {/* Conditional Rendering Based on View Mode */}
       {viewMode === 'single' ? (
         // Single Project View (existing code with dark mode updates)
